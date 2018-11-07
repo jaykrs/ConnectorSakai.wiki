@@ -1,0 +1,82 @@
+Welcome to the ConnectorSakai wiki!
+
+ConnectorSakai
+
+Liferay 7 Sakai Connector
+
+this is Liferay 7 portlet for Liferay & Sakai Integration
+
+Sakai is exposing through LTI and Liferay is consuming LTI services
+
+We have Configured on Liferay Side and on Sakai side 
+A ) Liferay Configuration
+
+a.1 ) LTI Configuration in Liferay Portlet xml
+
+Src file available in inside https://github.com/jaykrs/ConnectorSakai
+
+ConnectorSakai-1.0.0-SNAPSHOT.war
+
+Below Configuration used for passing user nick name from liferay to sakai. It is mandatory username (nickname) should be available on both side as liferay user and sakai user.
+<init-param>
+   			<name>portal.attribute.mapping.username</name>
+   			<value>user.name.nickName</value>
+		</init-param>
+
+<portlet-preferences>
+			<preference>
+				<name>key</name>
+				<value>liferaydemo.xxxx.com</value>
+			</preference>
+			<preference>
+				<name>secret</name>
+				<value>Welcome@0</value>
+			</preference>
+			<preference>
+				<name>endpoint</name>
+				<value>http://sakaidemo.xxxx.com/imsblti/provider/</value>
+			</preference>
+			<preference>
+				<name>adminUsername</name>
+				<value>admin</value>
+			</preference>
+			<preference>
+				<name>adminPassword</name>
+				<value>Welcome@0</value>
+			</preference>
+			<preference>
+				<name>loginUrl</name>
+				<value>http://sakaidemo.xxxx.com/sakai-ws/soap/login?wsdl</value>
+			</preference>
+			<preference>
+				<name>scriptUrl</name>
+				<value>http://sakaidemo.xxxx.com/sakai-ws/soap/sakai?wsdl</value>
+			</preference>
+			<preference>
+				<name>allowedTools</name>
+				<value>sakai.announcements:sakai.singleuser:sakai.assignment.grades:blogger:sakai.dropbox:sakai.mailbox:sakai.forums:sakai.gradebook.tool:sakai.podcasts:sakai.poll:sakai.resources:sakai.schedule:sakai.samigo:sakai.rwiki</value>
+			</preference>
+		</portlet-preferences>
+
+LTI client key configured on Sakai side
+
+LTI Client secret pwd configured on sakai side
+
+LTI Provider url 
+http://sakaidemo.xxxx.com/imsblti/provider/
+
+Sakai power user admin /pwd
+as
+Admin / Welcome@0
+
+Login url : create session for LTI client
+
+http://sakaidemo.xxxx.com/sakai-ws/soap/login?wsdl
+
+Script url used to get web service soap client response after valid session
+
+http://sakaidemo.xxxx.com/sakai-ws/soap/sakai?wsdl
+
+Allowed tools : total allowed tools to be visible in liferay while configuration
+
+sakai.announcements:sakai.singleuser:sakai.assignment.grades:blogger:sakai.dropbox:sakai.mailbox:sakai.forums:sakai.gradebook.tool:sakai.podcasts:sakai.poll:sakai.resources:sakai.schedule:sakai.samigo:sakai.rwiki
