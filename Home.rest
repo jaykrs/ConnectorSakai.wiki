@@ -80,3 +80,26 @@ http://sakaidemo.xxxx.com/sakai-ws/soap/sakai?wsdl
 Allowed tools : total allowed tools to be visible in liferay while configuration
 
 sakai.announcements:sakai.singleuser:sakai.assignment.grades:blogger:sakai.dropbox:sakai.mailbox:sakai.forums:sakai.gradebook.tool:sakai.podcasts:sakai.poll:sakai.resources:sakai.schedule:sakai.samigo:sakai.rwiki
+
+Configuration on Sakai side
+Added below properties in Sakai.properties to enable LTI 
+
+File is available in Sakai instance path apache-tomcat-8.5.20/sakai/Sakai.propeties
+
+basiclti.provider.enabled=true
+basiclti.provider.allowedtools=sakai.announcements:sakai.singleuser:sakai.assignment.grades:blogger:sakai.dropbox:sakai.forums:sakai.gradebook.tool:sakai.poll:sakai.resources:sakai.schedule
+basiclti.provider.highly.trusted.consumers=liferaydemo.xxxx.com
+basiclti.provider.liferaydemo.constient.com.secret=Welcome@0
+basiclti.provider.email.trusted.consumers
+basiclti.provider.newsitetype=Course
+lti.role.mapping.Student=Member
+lti.role.mapping.Instructor=Owner
+basiclti.contentlink.enabled=true
+
+Add below properties in Sakai to enable web service for Rest/Soap
+
+webservices.allowlogin=true
+webservices.allow=.*
+webservices.deny=
+webservices.log-allowed=true
+	
