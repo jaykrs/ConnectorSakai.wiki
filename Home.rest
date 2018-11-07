@@ -103,3 +103,7 @@ webservices.allow=.*
 webservices.deny=
 webservices.log-allowed=true
 	
+This has been fully tested with Liferay 7 and sakai 11 , it will work with all LTI supported version of sakai 2.7+ , with minor modification it will work with Liferay 6.x
+
+in case of any issue reach me on jaykrs@gmail.com
+ 
